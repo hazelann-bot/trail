@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[Bride's Name] & [Groom's Name] — Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Parisienne&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --ink:#2b2620;
+    --ink-soft:#5a5245;
+    --emerald:#2f4538;
+    --emerald-deep:#1f2f26;
+    --blush:#e3b8b3;
+    --blush-soft:#f1d9d6;
+    --gold:#b8923f;
+    --gold-soft:#d9bd7c;
+    --ivory:#faf6ef;
+    --card:#fffdf9;
+    --shadow: 0 20px 60px rgba(43,38,32,0.18);
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+
+  body{
+    background: radial-gradient(circle at 50% 0%, #f4eee2 0%, var(--ivory) 55%, #efe6d6 100%);
+    color:var(--ink);
+    font-family:'Jost', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
+
+  button{
+    font-family:'Jost', sans-serif;
+    cursor:pointer;
+    border:none;
+    background:none;
+  }
+  button:focus-visible, a:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:4px;
+  }
+
+  .screen{
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 20px;
+    position:relative;
+  }
+
+  .hidden{ display:none !important; }
+
+  /* ---------- shared decorative corner motif ---------- */
+  .corner{
+    position:absolute;
+    width:110px;
+    height:110px;
+    opacity:0.35;
+    pointer-events:none;
+    color:var(--emerald);
+  }
+  .corner svg{ width:100%; height:100%; }
+  .corner.tl{ top:18px; left:18px; transform:rotate(0deg); }
+  .corner.br{ bottom:18px; right:18px; transform:rotate(180deg); }
+
+  /* ================= SCREEN 0 — COVER ================= */
+  #screen-cover .frame{
+    text-align:center;
+    max-width:520px;
+    position:relative;
+    z-index:2;
+  }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:500;
+    margin-bottom:18px;
+  }
+  #screen-cover h1{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(28px, 5vw, 40px);
+    line-height:1.35;
+    color:var(--emerald-deep);
+    margin:0 0 12px;
+  }
+  #screen-cover p.sub{
+    font-size:14px;
+    color:var(--ink-soft);
+    letter-spacing:0.03em;
+    margin:0 0 42px;
+  }
+  .begin-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:16px 34px;
+    border:1px solid var(--emerald);
+    border-radius:999px;
+    color:var(--emerald-deep);
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    transition:background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  }
+  .begin-btn:hover{ background:var(--emerald-deep); color:var(--ivory); transform:translateY(-2px); }
+  .begin-btn svg{ width:16px; height:16px; transition:transform 0.3s ease; }
+  .begin-btn:hover svg{ transform:translateX(4px); }
+
+  .drift{
+    animation:drift 5s ease-in-out infinite;
+  }
+  @keyframes drift{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-8px); }
+  }
+
+  /* ================= SCREEN 1 — STORY / Q&A ================= */
+  #screen-story{ flex-direction:column; gap:26px; }
+  .story-wrap{
+    max-width:560px;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:28px;
+  }
+  .progress-row{
+    display:flex; gap:8px;
+  }
+  .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:rgba(47,69,56,0.2);
+    transition:background 0.35s ease, transform 0.35s ease;
+  }
+  .dot.active{ background:var(--emerald); transform:scale(1.35); }
+
+  .story-card{
+    background:var(--card);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    padding:46px 40px;
+    text-align:center;
+    width:100%;
+    position:relative;
+    border:1px solid rgba(184,146,63,0.25);
+    animation:cardIn 0.6s ease both;
+  }
+  @keyframes cardIn{
+    from{ opacity:0; transform:translateY(18px) scale(0.98); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+  }
+  .story-number{
+    font-family:'Playfair Display', serif;
+    font-size:12px;
+    letter-spacing:0.18em;
+    color:var(--gold);
+    margin-bottom:16px;
+    text-transform:uppercase;
+  }
+  .story-question{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:clamp(22px, 4vw, 28px);
+    color:var(--emerald-deep);
+    margin:0 0 20px;
+    line-height:1.4;
+  }
+  .story-answer{
+    font-size:15px;
+    line-height:1.85;
+    color:var(--ink-soft);
+    margin:0;
+    min-height:70px;
+  }
+  .story-answer .placeholder-hint{
+    display:block;
+    margin-top:10px;
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--blush);
+    font-style:italic;
+  }
+
+  .yesno-row{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    margin-top:6px;
+  }
+  .yesno-btn{
+    min-width:96px;
+    padding:13px 28px;
+    border-radius:999px;
+    border:1px solid var(--emerald);
+    color:var(--emerald-deep);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    transition:background 0.25s ease, color 0.25s ease, transform 0.2s ease, opacity 0.25s ease;
+  }
+  .yesno-btn:hover{ background:var(--emerald-deep); color:var(--ivory); transform:translateY(-2px); }
+  .yesno-btn:disabled{ opacity:0.4; transform:none; cursor:default; }
+  .yesno-btn:disabled:hover{ background:none; color:var(--emerald-deep); }
+  .yesno-btn.picked{ background:var(--emerald-deep); color:var(--ivory); }
+  .yesno-btn.correct{ background:var(--emerald-deep); color:var(--ivory); border-color:var(--emerald-deep); }
+  .yesno-btn.wrong{ border-color:var(--blush); color:var(--ink-soft); }
+
+  .reveal-box{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height 0.5s ease, opacity 0.4s ease, margin 0.4s ease;
+    margin-top:0;
+  }
+  .reveal-box.show{
+    max-height:220px;
+    opacity:1;
+    margin-top:22px;
+  }
+  .reveal-verdict{
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    font-weight:500;
+    margin-bottom:8px;
+  }
+  .reveal-verdict.yes{ color:var(--emerald); }
+  .reveal-verdict.no{ color:var(--blush); }
+  .reveal-text{
+    font-size:14px;
+    line-height:1.8;
+    color:var(--ink-soft);
+    margin:0;
+    padding:0 6px;
+  }
+
+  .story-nav{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+  }
+  .nav-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 30px;
+    border-radius:999px;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--emerald-deep);
+    border:1px solid var(--emerald);
+    transition:background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  }
+  .nav-btn:hover{ background:var(--emerald-deep); color:var(--ivory); transform:translateY(-2px); }
+  .nav-btn.gold{ border-color:var(--gold); }
+  .nav-btn.gold:hover{ background:var(--gold); color:var(--ivory); }
+  .nav-btn svg{ width:14px; height:14px; }
+
+  .story-caption{
+    font-size:11px;
+    letter-spacing:0.1em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    opacity:0.6;
+  }
+
+  /* ================= SCREEN 2 : FIND THE INVITATION ================= */
+  .find-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:26px;
+    max-width:520px;
+    width:100%;
+  }
+
+  .find-stage{
+    position:relative;
+    width:100%;
+    max-width:440px;
+    height:280px;
+    border-radius:18px;
+    background:linear-gradient(180deg, rgba(227,184,179,0.12), rgba(47,69,56,0.06));
+    overflow:hidden;
+    touch-action:none;
+  }
+  .ground{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:36px;
+    background:linear-gradient(180deg, rgba(184,146,63,0.18), rgba(184,146,63,0.32));
+  }
+
+  .character{
+    position:absolute;
+    width:72px;
+    height:150px;
+    bottom:30px;
+    transition:transform 0.15s ease;
+  }
+  .character .head{
+    width:34px; height:34px;
+    border-radius:50%;
+    background:#f1c8a4;
+    margin:0 auto;
+    position:relative;
+    box-shadow:inset -3px -3px 0 rgba(0,0,0,0.06);
+    z-index:3;
+  }
+  .character .face-groom,
+  .character .face-bride{
+    position:absolute;
+    top:16px; left:50%;
+    transform:translateX(-50%);
+    width:16px; height:4px;
+  }
+  .character .neck{
+    width:10px; height:8px;
+    background:#f1c8a4;
+    margin:0 auto;
+  }
+
+  /* ---------- Groom ---------- */
+  .groom{ left:6%; cursor:grab; z-index:5; }
+  .groom:active{ cursor:grabbing; }
+  .groom .hair-groom{
+    position:absolute;
+    top:-7px; left:50%;
+    transform:translateX(-50%);
+    width:36px; height:19px;
+    background:linear-gradient(160deg,#4a3a28,#2c2013);
+    border-radius:50% 50% 0 0;
+  }
+  .groom .bowtie{
+    width:15px; height:9px;
+    background:var(--gold);
+    margin:1px auto 0;
+    clip-path:polygon(0 0,50% 35%,0 100%,100% 100%,50% 35%,100% 0);
+    position:relative;
+    z-index:3;
+  }
+  .groom .body-groom{
+    width:50px; height:66px;
+    margin:-3px auto 0;
+    background:linear-gradient(155deg,#33473a,var(--emerald-deep) 60%);
+    border-radius:8px 8px 4px 4px;
+    position:relative;
+    box-shadow:inset 0 -10px 14px rgba(0,0,0,0.15);
+  }
+  .groom .lapel{
+    position:absolute;
+    top:0;
+    width:14px; height:38px;
+    background:#f7f1e6;
+  }
+  .groom .lapel-l{
+    left:11px;
+    clip-path:polygon(0 0, 100% 0, 40% 100%, 0 60%);
+  }
+  .groom .lapel-r{
+    right:11px;
+    clip-path:polygon(0 0, 100% 0, 100% 60%, 60% 100%);
+  }
+  .groom .pocket-square{
+    position:absolute;
+    top:6px; left:50%;
+    transform:translateX(-50%);
+    width:2px; height:16px;
+    background:rgba(0,0,0,0.18);
+  }
+  .groom .legs-groom{
+    width:44px; height:22px;
+    margin:0 auto;
+    background:#25352a;
+    border-radius:0 0 4px 4px;
+  }
+  .groom .shoes-groom{
+    width:48px; height:8px;
+    margin:0 auto;
+    background:#1b241c;
+    border-radius:0 0 6px 6px;
+  }
+
+  /* ---------- Bride ---------- */
+  .bride{ right:6%; z-index:4; }
+  .bride .veil{
+    position:absolute;
+    top:-8px; left:50%;
+    transform:translateX(-50%);
+    width:60px; height:78px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.15));
+    border-radius:50% 50% 45% 45%;
+    z-index:1;
+  }
+  .bride .hair-bride{
+    position:absolute;
+    top:-4px; left:50%;
+    transform:translateX(-50%);
+    width:38px; height:22px;
+    background:linear-gradient(160deg,#5c4130,#3a2a1c);
+    border-radius:50% 50% 0 0;
+    z-index:2;
+  }
+  .bride .sleeve{
+    position:absolute;
+    top:36px;
+    width:16px; height:20px;
+    background:#fffdf9;
+    border-radius:50% 50% 40% 40%;
+    box-shadow:inset -2px -2px 0 rgba(43,38,32,0.05);
+    z-index:2;
+  }
+  .bride .sleeve-l{ left:2px; }
+  .bride .sleeve-r{ right:2px; }
+  .bride .body-bride{
+    width:36px; height:30px;
+    margin:0 auto;
+    background:#fffdf9;
+    border-radius:14px 14px 4px 4px;
+    position:relative;
+    z-index:1;
+    box-shadow:inset 0 -6px 10px rgba(43,38,32,0.05);
+  }
+  .bride .gown-trim{
+    width:64px; height:58px;
+    margin:-4px auto 0;
+    background:linear-gradient(180deg, #fffdf9, #f4ece0);
+    clip-path:polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+    box-shadow:inset 0 -18px 20px rgba(184,146,63,0.08);
+    position:relative;
+  }
+  .bride .gown-trim::after{
+    content:"";
+    position:absolute;
+    bottom:0; left:0; right:0;
+    height:5px;
+    background:var(--gold-soft);
+    opacity:0.6;
+  }
+  .bride .bouquet{
+    position:absolute;
+    bottom:34px;
+    left:50%;
+    transform:translateX(-50%);
+    width:22px; height:18px;
+    z-index:3;
+  }
+  .bride .bouquet span{
+    position:absolute;
+    width:9px; height:9px;
+    border-radius:50%;
+    background:var(--blush);
+    box-shadow:inset -1px -1px 0 rgba(43,38,32,0.08);
+  }
+  .bride .bouquet span:nth-child(1){ left:0; top:4px; }
+  .bride .bouquet span:nth-child(2){ left:7px; top:0; background:var(--gold-soft); }
+  .bride .bouquet span:nth-child(3){ left:13px; top:5px; }
+
+  .hearts-burst{
+    position:absolute;
+    top:34%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    display:flex;
+    gap:6px;
+    opacity:0;
+    pointer-events:none;
+    z-index:6;
+  }
+  .hearts-burst span{
+    font-size:20px;
+    color:var(--blush);
+    opacity:0;
+  }
+  .hearts-burst.burst span{
+    animation:heartPop 1s ease forwards;
+  }
+  .hearts-burst.burst span:nth-child(1){ animation-delay:0s; }
+  .hearts-burst.burst span:nth-child(2){ animation-delay:0.12s; }
+  .hearts-burst.burst span:nth-child(3){ animation-delay:0.24s; }
+  .hearts-burst.burst span:nth-child(4){ animation-delay:0.36s; }
+  @keyframes heartPop{
+    0%{ opacity:0; transform:translateY(0) scale(0.6); }
+    30%{ opacity:1; transform:translateY(-18px) scale(1.1); }
+    100%{ opacity:0; transform:translateY(-60px) scale(0.9); }
+  }
+
+  /* ================= SCREEN 2c — CUSTOMIZE ================= */
+  #screen-customize{ padding:50px 20px; }
+  .customize-card{
+    max-width:480px;
+    width:100%;
+    background:var(--card);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    padding:44px 38px;
+    border:1px solid rgba(184,146,63,0.25);
+  }
+  .customize-head{
+    text-align:center;
+    margin-bottom:34px;
+  }
+  .customize-head h2{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(22px, 4vw, 27px);
+    color:var(--emerald-deep);
+    margin:0 0 6px;
+  }
+  .customize-head p{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  .field-group{ margin-bottom:28px; }
+  .field-label{
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:10px;
+    display:block;
+  }
+  .text-input{
+    width:100%;
+    padding:13px 16px;
+    border-radius:10px;
+    border:1px solid rgba(184,146,63,0.4);
+    background:var(--ivory);
+    font-family:'Jost', sans-serif;
+    font-size:15px;
+    color:var(--ink);
+    transition:border-color 0.25s ease;
+  }
+  .text-input:focus{ outline:none; border-color:var(--emerald); }
+  .text-input::placeholder{ color:rgba(90,82,69,0.5); }
+
+  .stepper{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:22px;
+  }
+  .stepper-btn{
+    width:40px; height:40px;
+    border-radius:50%;
+    border:1px solid var(--emerald);
+    color:var(--emerald-deep);
+    font-size:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:background 0.25s ease, color 0.25s ease;
+  }
+  .stepper-btn:hover{ background:var(--emerald-deep); color:var(--ivory); }
+  .stepper-count{
+    font-family:'Playfair Display', serif;
+    font-size:24px;
+    color:var(--emerald-deep);
+    min-width:56px;
+    text-align:center;
+  }
+  .stepper-count span{
+    display:block;
+    font-family:'Jost', sans-serif;
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+
+  .swatch-row{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .swatch{
+    flex:1;
+    min-width:96px;
+    padding:12px 10px;
+    border-radius:12px;
+    border:1.5px solid transparent;
+    background:var(--ivory);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    transition:border-color 0.25s ease, transform 0.2s ease;
+  }
+  .swatch:hover{ transform:translateY(-2px); }
+  .swatch.selected{ border-color:var(--emerald); }
+  .swatch-dots{ display:flex; gap:4px; }
+  .swatch-dots span{
+    width:14px; height:14px;
+    border-radius:50%;
+    display:block;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,0.06);
+  }
+  .swatch-name{
+    font-size:10.5px;
+    letter-spacing:0.04em;
+    color:var(--ink-soft);
+    text-align:center;
+  }
+
+  .customize-submit{
+    width:100%;
+    padding:16px;
+    border-radius:999px;
+    background:var(--emerald-deep);
+    color:var(--ivory);
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    margin-top:8px;
+    transition:transform 0.2s ease, background 0.25s ease;
+  }
+  .customize-submit:hover{ transform:translateY(-2px); background:var(--gold); }
+  .field-error{
+    font-size:12px;
+    color:#a15353;
+    margin-top:8px;
+    display:none;
+  }
+  .field-error.show{ display:block; }
+
+  /* ================= SCREEN 2c-2 — PREVIEW & STICKERS ================= */
+  #screen-preview{ flex-direction:column; padding:50px 20px; gap:0; }
+  .preview-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:26px;
+    max-width:480px;
+    width:100%;
+  }
+  .preview-stage{ width:100%; }
+  .preview-card{
+    position:relative;
+    width:100%;
+    background:var(--card);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    padding:44px 30px;
+    text-align:center;
+    border:1px solid rgba(184,146,63,0.25);
+    overflow:hidden;
+  }
+  .preview-card .invite-details{ margin-bottom:20px; }
+
+  .sticker-layer{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+  .sticker-layer .placed-sticker{
+    position:absolute;
+    font-size:26px;
+    pointer-events:auto;
+    cursor:grab;
+    transform:translate(-50%,-50%);
+    filter:drop-shadow(0 2px 3px rgba(43,38,32,0.2));
+    transition:transform 0.15s ease;
+    touch-action:none;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .sticker-layer .placed-sticker:hover{ transform:translate(-50%,-50%) scale(1.15); }
+  .sticker-layer .placed-sticker.dragging{
+    cursor:grabbing;
+    transform:translate(-50%,-50%) scale(1.2);
+    transition:none;
+    z-index:20;
+  }
+
+  .sticker-palette{
+    width:100%;
+    text-align:center;
+  }
+  .sticker-label{
+    display:block;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:12px;
+  }
+  .sticker-row{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+  }
+  .sticker-btn{
+    width:46px; height:46px;
+    border-radius:50%;
+    background:var(--card);
+    border:1px solid rgba(184,146,63,0.35);
+    font-size:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:transform 0.2s ease, border-color 0.25s ease;
+  }
+  .sticker-btn:hover{ transform:translateY(-2px) scale(1.08); border-color:var(--gold); }
+  .sticker-clear{
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+  .sticker-clear:hover{ color:var(--emerald-deep); }
+
+  .download-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:24px;
+    padding:14px 30px;
+    border-radius:999px;
+    border:1px solid var(--gold);
+    color:var(--emerald-deep);
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    transition:background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  }
+  .download-btn:hover{ background:var(--gold); color:var(--ivory); transform:translateY(-2px); }
+  .download-btn svg{ width:15px; height:15px; }
+
+  @media (max-width:480px){
+    .preview-card{ padding:32px 18px; }
+  }
+
+  /* ================= SCREEN 2b — ENVELOPE ================= */
+  #screen-envelope{ flex-direction:column; gap:22px; }
+  .envelope-intro{
+    text-align:center;
+    max-width:420px;
+  }
+  .envelope-intro h2{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(20px, 3.6vw, 26px);
+    color:var(--emerald-deep);
+    margin:0 0 6px;
+  }
+  .envelope-intro p{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  .envelope-stage{
+    position:relative;
+    width:320px;
+    height:210px;
+    margin-top:10px;
+    perspective:1200px;
+  }
+  .envelope-body{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(160deg, var(--blush-soft), var(--blush));
+    border-radius:8px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .envelope-body::before,
+  .envelope-body::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    width:0; height:0;
+    border-style:solid;
+  }
+  .envelope-body::before{
+    left:0;
+    border-width:0 0 100px 160px;
+    border-color:transparent transparent rgba(255,255,255,0.18) transparent;
+  }
+  .envelope-body::after{
+    right:0;
+    border-width:0 160px 100px 0;
+    border-color:transparent transparent rgba(43,38,32,0.06) transparent;
+  }
+  .envelope-flap{
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    clip-path:polygon(0 0, 100% 0, 50% 62%);
+    background:linear-gradient(200deg, var(--blush), #d99e97);
+    transform-origin:top center;
+    transform-style:preserve-3d;
+    transition:transform 1s cubic-bezier(.6,.05,.2,1), opacity 0.6s ease 0.6s;
+    z-index:3;
+  }
+  .envelope-flap.open{
+    transform:rotateX(-172deg);
+  }
+
+  .seal{
+    position:absolute;
+    top:52%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:64px; height:64px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--gold-soft), var(--gold) 70%, #8f6d28 100%);
+    box-shadow:0 6px 14px rgba(43,38,32,0.3);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:4;
+    transition:transform 0.5s ease, opacity 0.5s ease;
+  }
+  .seal span{
+    font-family:'Parisienne', cursive;
+    font-size:24px;
+    color:var(--ivory);
+  }
+  .seal:hover{ transform:translate(-50%,-50%) scale(1.06); }
+  .seal.cracked{
+    opacity:0;
+    transform:translate(-50%,-50%) scale(0.4) rotate(25deg);
+    pointer-events:none;
+  }
+
+  .card-inside{
+    position:absolute;
+    left:50%;
+    bottom:6px;
+    width:86%;
+    transform:translate(-50%, 30px);
+    background:var(--card);
+    border-radius:6px;
+    box-shadow:0 8px 22px rgba(43,38,32,0.15);
+    height:40px;
+    z-index:2;
+    opacity:0;
+    transition:transform 1s cubic-bezier(.2,.8,.2,1) 0.5s, opacity 0.6s ease 0.5s;
+  }
+  .card-inside.rise{
+    transform:translate(-50%, -130px);
+    opacity:1;
+  }
+
+  .tap-hint{
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+
+  /* ================= SCREEN 3 — INVITATION ================= */
+  #screen-invite{ padding:60px 20px; }
+  .invite-card{
+    max-width:560px;
+    width:100%;
+    background:var(--card);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    padding:64px 48px;
+    text-align:center;
+    position:relative;
+    border:1px solid rgba(184,146,63,0.25);
+    animation:inviteIn 0.9s ease both;
+  }
+  @keyframes inviteIn{
+    from{ opacity:0; transform:translateY(26px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  .monogram{
+    font-family:'Parisienne', cursive;
+    font-size:40px;
+    color:var(--gold);
+    margin-bottom:6px;
+  }
+  .invite-eyebrow{
+    font-size:11px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:26px;
+  }
+  .invite-names{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(30px, 6vw, 46px);
+    color:var(--emerald-deep);
+    line-height:1.25;
+    margin:0 0 22px;
+  }
+  .invite-names .amp{
+    display:block;
+    font-family:'Parisienne', cursive;
+    font-size:0.7em;
+    color:var(--gold);
+    margin:6px 0;
+  }
+  .invite-line{
+    font-size:14px;
+    color:var(--ink-soft);
+    letter-spacing:0.02em;
+    margin:0 0 34px;
+    line-height:1.8;
+  }
+  .divider{
+    width:60px;
+    height:1px;
+    background:var(--gold);
+    margin:0 auto 30px;
+    position:relative;
+  }
+  .divider::before{
+    content:"❖";
+    position:absolute;
+    top:-8px; left:50%;
+    transform:translateX(-50%);
+    font-size:12px;
+    color:var(--gold);
+    background:var(--card);
+    padding:0 6px;
+  }
+  .invite-details{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+    margin-bottom:32px;
+  }
+  .detail{
+    min-width:130px;
+  }
+  .detail .label{
+    font-size:10px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:8px;
+  }
+  .detail .value{
+    font-family:'Playfair Display', serif;
+    font-size:16px;
+    color:var(--emerald-deep);
+    line-height:1.5;
+  }
+  .invite-venue{
+    font-size:14px;
+    color:var(--ink-soft);
+    line-height:1.7;
+    margin-bottom:36px;
+  }
+  .invite-venue strong{
+    display:block;
+    font-family:'Playfair Display', serif;
+    font-size:17px;
+    color:var(--emerald-deep);
+    margin-bottom:4px;
+    font-weight:600;
+  }
+  .invite-footer{
+    font-size:12px;
+    color:var(--ink-soft);
+    line-height:1.9;
+    border-top:1px solid rgba(184,146,63,0.25);
+    padding-top:26px;
+  }
+  .invite-footer .rsvp{
+    color:var(--emerald-deep);
+    font-weight:500;
+    letter-spacing:0.04em;
+  }
+  .reserved-for{
+    margin-top:22px;
+    font-size:11.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    padding-top:16px;
+    border-top:1px dashed rgba(184,146,63,0.35);
+  }
+
+  /* ---- design style variants (set on <body>) ---- */
+  body.style-minimal .corner{ display:none; }
+  body.style-minimal .invite-card{ border-radius:6px; box-shadow:0 10px 30px rgba(43,38,32,0.12); }
+  body.style-minimal .divider::before{ content:"—"; }
+  body.style-minimal .story-card, body.style-minimal .customize-card{ border-radius:6px; }
+
+  body.style-ornate .invite-card{
+    border:2px solid var(--gold);
+    outline:1px solid var(--gold);
+    outline-offset:8px;
+    box-shadow:var(--shadow), 0 0 0 14px rgba(184,146,63,0.05);
+  }
+  body.style-ornate .divider::before{ content:"✦"; }
+  body.style-ornate .corner{ opacity:0.55; }
+
+  body.style-classic .divider::before{ content:"❖"; }
+
+  @media (max-width: 480px){
+    .invite-card{ padding:48px 22px; }
+    .story-card{ padding:36px 22px; }
+    .envelope-stage{ width:88vw; max-width:320px; }
+    .invite-details{ gap:24px; }
+  }
+</style>
+</head>
+<body class="style-classic">
+
+  <!-- ================= SCREEN 0 : COVER ================= -->
+  <section class="screen" id="screen-cover">
+    <div class="corner tl"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 5 C 5 40, 20 55, 55 55 M5 5 C 40 5, 55 20, 55 55 M15 15 C 25 30, 35 32, 45 30"/></svg></div>
+    <div class="corner br"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 5 C 5 40, 20 55, 55 55 M5 5 C 40 5, 55 20, 55 55 M15 15 C 25 30, 35 32, 45 30"/></svg></div>
+    <div class="frame">
+      <div class="eyebrow">Before the Invitation</div>
+      <h1>Every "I do" begins with<br>a story worth telling.</h1>
+      <p class="sub">Take a minute to hear how it all started —<br>then, the invitation.</p>
+      <button class="begin-btn drift" onclick="goTo('screen-story')">
+        Begin the story
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 1 : STORY / Q&A ================= -->
+  <section class="screen hidden" id="screen-story">
+    <div class="story-wrap">
+      <div class="progress-row" id="progress-row"></div>
+
+      <!-- Card 1 -->
+      <div class="story-card" data-card="0" data-correct="no">
+        <div class="story-number">01 — The Beginning</div>
+        <p class="story-question">Guess: did they meet [in college]?</p>
+        <div class="yesno-row">
+          <button class="yesno-btn" data-choice="yes" onclick="answer(this)">Yes</button>
+          <button class="yesno-btn" data-choice="no" onclick="answer(this)">No</button>
+        </div>
+        <div class="reveal-box">
+          <div class="reveal-verdict"></div>
+          <p class="reveal-text">
+            [Type here how Bride & Groom actually first met — where were they, what was the moment, who said what first...]
+            <span class="placeholder-hint">← tap to edit this line</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="story-card hidden" data-card="1" data-correct="yes">
+        <div class="story-number">02 — The Moment</div>
+        <p class="story-question">Guess: did she know first?</p>
+        <div class="yesno-row">
+          <button class="yesno-btn" data-choice="yes" onclick="answer(this)">Yes</button>
+          <button class="yesno-btn" data-choice="no" onclick="answer(this)">No</button>
+        </div>
+        <div class="reveal-box">
+          <div class="reveal-verdict"></div>
+          <p class="reveal-text">
+            [Type here the real moment one of them realized this was it — a small detail, a specific day, a feeling that stuck.]
+            <span class="placeholder-hint">← tap to edit this line</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="story-card hidden" data-card="2" data-correct="yes">
+        <div class="story-number">03 — The Proposal</div>
+        <p class="story-question">Guess: did he plan a surprise?</p>
+        <div class="yesno-row">
+          <button class="yesno-btn" data-choice="yes" onclick="answer(this)">Yes</button>
+          <button class="yesno-btn" data-choice="no" onclick="answer(this)">No</button>
+        </div>
+        <div class="reveal-box">
+          <div class="reveal-verdict"></div>
+          <p class="reveal-text">
+            [Type here how the proposal actually happened — the place, the surprise, the answer.]
+            <span class="placeholder-hint">← tap to edit this line</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 4 : segue -->
+      <div class="story-card hidden" data-card="3">
+        <div class="story-number">04 — Now</div>
+        <p class="story-question">Last guess: are you ready for the invitation?</p>
+        <div class="yesno-row">
+          <button class="yesno-btn" data-choice="yes" onclick="answer(this)">Yes</button>
+          <button class="yesno-btn" data-choice="no" onclick="answer(this)">Ask me later</button>
+        </div>
+        <div class="reveal-box">
+          <div class="reveal-verdict"></div>
+          <p class="reveal-text">
+            Good — because there's an invitation waiting just behind an envelope. Tap it open to see the details.
+          </p>
+        </div>
+      </div>
+
+      <div class="story-caption" id="story-caption">Tap yes or no to continue</div>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2 : FIND THE INVITATION ================= -->
+  <section class="screen hidden" id="screen-find">
+    <div class="find-wrap">
+      <div class="envelope-intro">
+        <h2>Help them find each other</h2>
+        <p id="find-hint">Drag the groom across to his bride.</p>
+      </div>
+
+      <div class="find-stage" id="find-stage">
+        <div class="ground"></div>
+
+        <!-- Groom (draggable) -->
+        <div class="character groom" id="char-groom">
+          <div class="head">
+            <div class="hair-groom"></div>
+            <div class="face-groom"></div>
+          </div>
+          <div class="neck"></div>
+          <div class="bowtie"></div>
+          <div class="body-groom">
+            <div class="lapel lapel-l"></div>
+            <div class="lapel lapel-r"></div>
+            <div class="pocket-square"></div>
+          </div>
+          <div class="legs-groom"></div>
+          <div class="shoes-groom"></div>
+        </div>
+
+        <!-- Bride (fixed target) -->
+        <div class="character bride" id="char-bride">
+          <div class="veil"></div>
+          <div class="head">
+            <div class="hair-bride"></div>
+            <div class="face-bride"></div>
+          </div>
+          <div class="sleeve sleeve-l"></div>
+          <div class="sleeve sleeve-r"></div>
+          <div class="body-bride"></div>
+          <div class="gown-trim"></div>
+          <div class="bouquet">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="hearts-burst" id="hearts-burst">
+          <span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2c : CUSTOMIZE ================= -->
+  <section class="screen hidden" id="screen-customize">
+    <div class="customize-card">
+      <div class="customize-head">
+        <h2>Make it yours</h2>
+        <p>A few details before we preview your invitation.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="guest-name">Your name (or your family's name)</label>
+        <input class="text-input" type="text" id="guest-name" placeholder="e.g. The Santos Family">
+        <div class="field-error" id="name-error">Please enter a name so we know who's coming.</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">How many in your family will attend?</label>
+        <div class="stepper">
+          <button class="stepper-btn" type="button" onclick="changeParty(-1)" aria-label="Decrease guests">–</button>
+          <div class="stepper-count"><span id="party-number">1</span><span>guest(s)</span></div>
+          <button class="stepper-btn" type="button" onclick="changeParty(1)" aria-label="Increase guests">+</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Choose a color theme for your invitation</label>
+        <div class="swatch-row" id="theme-row">
+          <button class="swatch selected" type="button" data-theme="emerald" onclick="pickTheme(this)">
+            <span class="swatch-dots"><span style="background:#2f4538"></span><span style="background:#e3b8b3"></span><span style="background:#b8923f"></span></span>
+            <span class="swatch-name">Emerald & Gold</span>
+          </button>
+          <button class="swatch" type="button" data-theme="rose" onclick="pickTheme(this)">
+            <span class="swatch-dots"><span style="background:#7a3b46"></span><span style="background:#f0c9c2"></span><span style="background:#c98a6b"></span></span>
+            <span class="swatch-name">Rose & Blush</span>
+          </button>
+          <button class="swatch" type="button" data-theme="navy" onclick="pickTheme(this)">
+            <span class="swatch-dots"><span style="background:#1f2a44"></span><span style="background:#cdd6e0"></span><span style="background:#8f97a3"></span></span>
+            <span class="swatch-name">Navy & Silver</span>
+          </button>
+          <button class="swatch" type="button" data-theme="sage" onclick="pickTheme(this)">
+            <span class="swatch-dots"><span style="background:#5c6b4f"></span><span style="background:#eee6d8"></span><span style="background:#b3a369"></span></span>
+            <span class="swatch-name">Sage & Cream</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="customize-submit" type="button" onclick="goToPreview()">Next — preview it</button>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2c-2 : PREVIEW & STICKERS ================= -->
+  <section class="screen hidden" id="screen-preview">
+    <div class="preview-wrap">
+      <div class="customize-head">
+        <h2>Here's your invitation</h2>
+        <p>Add a few stickers if you like, then confirm and seal it.</p>
+      </div>
+
+      <div class="preview-stage">
+        <div class="preview-card" id="preview-card">
+          <div class="monogram">B&G</div>
+          <div class="invite-eyebrow">Together with their families</div>
+          <p class="invite-names">
+            [Sister's Name]
+            <span class="amp">and</span>
+            [Groom's Name]
+          </p>
+          <p class="invite-line">request the pleasure of your company<br>as they exchange vows and begin their forever.</p>
+          <div class="divider"></div>
+          <div class="invite-details">
+            <div class="detail"><div class="label">Date</div><div class="value">[Wedding Date]</div></div>
+            <div class="detail"><div class="label">Time</div><div class="value">[Ceremony Time]</div></div>
+          </div>
+          <div class="invite-venue">
+            <strong>[Venue Name]</strong>
+            [Venue Address, City]
+          </div>
+          <div class="reserved-for" id="preview-reserved">Reserved for — · Party of 1</div>
+          <div class="sticker-layer" id="preview-sticker-layer"></div>
+        </div>
+      </div>
+
+      <div class="sticker-palette">
+        <span class="sticker-label">Tap to add a sticker</span>
+        <div class="sticker-row">
+          <button class="sticker-btn" type="button" onclick="addSticker('💍')">💍</button>
+          <button class="sticker-btn" type="button" onclick="addSticker('👰')">👰</button>
+          <button class="sticker-btn" type="button" onclick="addSticker('🤵')">🤵</button>
+          <button class="sticker-btn" type="button" onclick="addSticker('💐')">💐</button>
+          <button class="sticker-btn" type="button" onclick="addSticker('🌸')">🌸</button>
+          <button class="sticker-btn" type="button" onclick="addSticker('🕊️')">🕊️</button>
+          <button class="sticker-btn" type="button" onclick="addSticker('🔔')">🔔</button>
+          <button class="sticker-btn" type="button" onclick="addSticker('🥂')">🥂</button>
+          <button class="sticker-btn" type="button" onclick="addSticker('💒')">💒</button>
+          <button class="sticker-btn" type="button" onclick="addSticker('❤️')">❤️</button>
+        </div>
+        <span class="sticker-label" style="margin-bottom:10px;">Drag a sticker to move it · tap to remove</span>
+        <button class="sticker-clear" type="button" onclick="clearStickers()">Clear stickers</button>
+      </div>
+
+      <button class="customize-submit" type="button" onclick="confirmCustomization()">Confirm & seal the invitation</button>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2b : ENVELOPE ================= -->
+  <section class="screen hidden" id="screen-envelope">
+    <div class="envelope-intro">
+      <h2>One more thing before you go in...</h2>
+      <p>Break the seal to open the invitation.</p>
+    </div>
+
+    <div class="envelope-stage">
+      <div class="card-inside" id="card-inside"></div>
+      <div class="envelope-body"></div>
+      <div class="envelope-flap" id="envelope-flap"></div>
+      <div class="seal" id="seal" role="button" tabindex="0" aria-label="Break the wax seal to open the invitation" onclick="openEnvelope()" onkeypress="if(event.key==='Enter')openEnvelope()">
+        <span>B&G</span>
+      </div>
+    </div>
+    <div class="tap-hint">tap the seal</div>
+  </section>
+
+  <!-- ================= SCREEN 3 : INVITATION ================= -->
+  <section class="screen hidden" id="screen-invite">
+    <div class="corner tl"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 5 C 5 40, 20 55, 55 55 M5 5 C 40 5, 55 20, 55 55 M15 15 C 25 30, 35 32, 45 30"/></svg></div>
+    <div class="corner br"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 5 C 5 40, 20 55, 55 55 M5 5 C 40 5, 55 20, 55 55 M15 15 C 25 30, 35 32, 45 30"/></svg></div>
+
+    <div class="invite-card">
+      <div class="monogram">B&G</div>
+      <div class="invite-eyebrow">Together with their families</div>
+      <p class="invite-names">
+        Liezel
+        <span class="amp">and</span>
+        Lloyd
+      </p>
+      <p class="invite-line">request the pleasure of your company<br>as they exchange vows and begin their forever.</p>
+
+      <div class="divider"></div>
+
+      <div class="invite-details">
+        <div class="detail">
+          <div class="label">Date</div>
+          <div class="value">[Wedding Date]</div>
+        </div>
+        <div class="detail">
+          <div class="label">Time</div>
+          <div class="value">[Ceremony Time]</div>
+        </div>
+        <div class="detail">
+          <div class="label">Dress Code</div>
+          <div class="value">[Dress Code]</div>
+        </div>
+      </div>
+
+      <div class="invite-venue">
+        <strong>[Venue Name]</strong>
+        [Venue Address, City]
+      </div>
+
+      <div class="invite-footer">
+        <span class="rsvp">Kindly RSVP by [RSVP Date]</span><br>
+        [RSVP Contact Name] · [Phone Number / Email]
+      </div>
+
+      <div class="reserved-for" id="reserved-for"></div>
+      <div class="sticker-layer" id="invite-sticker-layer"></div>
+    </div>
+
+    <button class="download-btn" onclick="downloadInvitation()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+      Download invitation
+    </button>
+  </section>
+
+<script>
+  function goTo(id){
+    document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  // ---------- Story / Q&A logic ----------
+  const totalCards = document.querySelectorAll('#screen-story .story-card').length;
+  let cardIndex = 0;
+
+  function buildDots(){
+    const row = document.getElementById('progress-row');
+    row.innerHTML = '';
+    for(let i=0;i<totalCards;i++){
+      const d = document.createElement('div');
+      d.className = 'dot' + (i===0 ? ' active' : '');
+      row.appendChild(d);
+    }
+  }
+  buildDots();
+
+  function renderCard(){
+    document.querySelectorAll('#screen-story .story-card').forEach((c,i)=>{
+      c.classList.toggle('hidden', i !== cardIndex);
+    });
+    document.querySelectorAll('.dot').forEach((d,i)=>{
+      d.classList.toggle('active', i === cardIndex);
+    });
+    const caption = document.getElementById('story-caption');
+    if(caption) caption.textContent = 'Tap yes or no to continue';
+  }
+  renderCard();
+
+  function goNextStory(){
+    if(cardIndex < totalCards - 1){
+      cardIndex++;
+      renderCard();
+    } else {
+      goTo('screen-find');
+    }
+  }
+
+  function answer(btn){
+    const card = btn.closest('.story-card');
+    const correct = card.getAttribute('data-correct');
+    const box = card.querySelector('.reveal-box');
+    const verdict = card.querySelector('.reveal-verdict');
+    const buttons = card.querySelectorAll('.yesno-btn');
+
+    buttons.forEach(b => b.disabled = true);
+    btn.classList.add('picked');
+
+    if(correct){
+      const choice = btn.getAttribute('data-choice');
+      buttons.forEach(b=>{
+        if(b.getAttribute('data-choice') === correct) b.classList.add('correct');
+        else if(b === btn) b.classList.add('wrong');
+      });
+      if(verdict){
+        verdict.textContent = choice === correct ? 'You got it right' : 'Not quite — here\'s the truth';
+        verdict.className = 'reveal-verdict ' + (choice === correct ? 'yes' : 'no');
+      }
+    } else if(verdict){
+      verdict.textContent = '';
+    }
+
+    box.classList.add('show');
+
+    const caption = document.getElementById('story-caption');
+    if(caption) caption.textContent = 'Continuing...';
+
+    setTimeout(goNextStory, 1700);
+  }
+
+  // ---------- Find-the-invitation drag game ----------
+  (function(){
+    const stage = document.getElementById('find-stage');
+    const groom = document.getElementById('char-groom');
+    const bride = document.getElementById('char-bride');
+    const hearts = document.getElementById('hearts-burst');
+    const hint = document.getElementById('find-hint');
+    let dragging = false;
+    let startX = 0, currentX = 0, matched = false;
+
+    function pointerX(e){
+      return e.touches ? e.touches[0].clientX : e.clientX;
+    }
+
+    function onDown(e){
+      if(matched) return;
+      dragging = true;
+      startX = pointerX(e) - currentX;
+      groom.style.transition = 'none';
+    }
+    function onMove(e){
+      if(!dragging || matched) return;
+      const stageRect = stage.getBoundingClientRect();
+      const maxX = stageRect.width - 90;
+      let x = pointerX(e) - startX;
+      x = Math.max(0, Math.min(x, maxX));
+      currentX = x;
+      groom.style.transform = 'translateX(' + x + 'px)';
+      checkProximity();
+    }
+    function onUp(){
+      if(!dragging) return;
+      dragging = false;
+      groom.style.transition = 'transform 0.4s ease';
+      if(!matched){
+        currentX = 0;
+        groom.style.transform = 'translateX(0)';
+      }
+    }
+
+    function checkProximity(){
+      const groomRect = groom.getBoundingClientRect();
+      const brideRect = bride.getBoundingClientRect();
+      const gap = brideRect.left - groomRect.right;
+      if(gap < 30 && !matched){
+        matched = true;
+        succeed();
+      }
+    }
+
+    function succeed(){
+      dragging = false;
+      groom.style.transition = 'transform 0.35s ease';
+      const stageRect = stage.getBoundingClientRect();
+      const brideRect = bride.getBoundingClientRect();
+      const snapX = (brideRect.left - stageRect.left) - 70;
+      groom.style.transform = 'translateX(' + snapX + 'px)';
+      hint.textContent = 'They found each other!';
+      hearts.classList.add('burst');
+      setTimeout(()=>{ goTo('screen-customize'); }, 1500);
+    }
+
+    groom.addEventListener('mousedown', onDown);
+    groom.addEventListener('touchstart', onDown, {passive:true});
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('touchmove', onMove, {passive:true});
+    document.addEventListener('mouseup', onUp);
+    document.addEventListener('touchend', onUp);
+  })();
+
+  // ---------- Customization screen ----------
+  const themeMap = {
+    emerald: { emerald:'#2f4538', emeraldDeep:'#1f2f26', blush:'#e3b8b3', blushSoft:'#f1d9d6', gold:'#b8923f', goldSoft:'#d9bd7c' },
+    rose:    { emerald:'#7a3b46', emeraldDeep:'#5c2934', blush:'#f0c9c2', blushSoft:'#f8e2dd', gold:'#c98a6b', goldSoft:'#e0ab8f' },
+    navy:    { emerald:'#1f2a44', emeraldDeep:'#141c30', blush:'#cdd6e0', blushSoft:'#e4e9ef', gold:'#8f97a3', goldSoft:'#b3bac3' },
+    sage:    { emerald:'#5c6b4f', emeraldDeep:'#40492f', blush:'#eee6d8', blushSoft:'#f6f1e6', gold:'#b3a369', goldSoft:'#cbc08f' }
+  };
+  let partyCount = 1;
+  let selectedTheme = 'emerald';
+  let guestName = '';
+  let stickers = []; // { emoji, x, y } as percentages
+
+  function changeParty(delta){
+    partyCount = Math.max(1, Math.min(20, partyCount + delta));
+    document.getElementById('party-number').textContent = partyCount;
+  }
+
+  function pickTheme(el){
+    document.querySelectorAll('#theme-row .swatch').forEach(s => s.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedTheme = el.getAttribute('data-theme');
+  }
+
+  function applyTheme(themeKey){
+    const t = themeMap[themeKey] || themeMap.emerald;
+    const root = document.documentElement.style;
+    root.setProperty('--emerald', t.emerald);
+    root.setProperty('--emerald-deep', t.emeraldDeep);
+    root.setProperty('--blush', t.blush);
+    root.setProperty('--blush-soft', t.blushSoft);
+    root.setProperty('--gold', t.gold);
+    root.setProperty('--gold-soft', t.goldSoft);
+  }
+
+  function goToPreview(){
+    const nameInput = document.getElementById('guest-name');
+    const error = document.getElementById('name-error');
+    const name = nameInput.value.trim();
+
+    if(!name){
+      error.classList.add('show');
+      nameInput.focus();
+      return;
+    }
+    error.classList.remove('show');
+    guestName = name;
+
+    applyTheme(selectedTheme);
+    document.getElementById('preview-reserved').textContent = 'Reserved for ' + guestName + ' · Party of ' + partyCount;
+    renderStickers('preview-sticker-layer');
+
+    goTo('screen-preview');
+  }
+
+  function addSticker(emoji){
+    if(stickers.length >= 12) return;
+    stickers.push({
+      emoji,
+      x: 30 + Math.random() * 40,
+      y: 30 + Math.random() * 40
+    });
+    renderStickers('preview-sticker-layer');
+  }
+
+  function removeSticker(index){
+    stickers.splice(index, 1);
+    renderStickers('preview-sticker-layer');
+  }
+
+  function clearStickers(){
+    stickers = [];
+    renderStickers('preview-sticker-layer');
+  }
+
+  function makeStickerDraggable(span, index){
+    let pointerId = null;
+    let moved = false;
+    let startClientX = 0, startClientY = 0;
+    let startX = 0, startY = 0;
+    let cardEl = null;
+
+    span.addEventListener('pointerdown', (e)=>{
+      cardEl = document.getElementById('preview-card');
+      if(!cardEl) return;
+      pointerId = e.pointerId;
+      moved = false;
+      startClientX = e.clientX;
+      startClientY = e.clientY;
+      startX = stickers[index].x;
+      startY = stickers[index].y;
+      span.classList.add('dragging');
+      span.setPointerCapture(pointerId);
+      e.preventDefault();
+    });
+
+    span.addEventListener('pointermove', (e)=>{
+      if(e.pointerId !== pointerId || !cardEl) return;
+      const rect = cardEl.getBoundingClientRect();
+      const dx = e.clientX - startClientX;
+      const dy = e.clientY - startClientY;
+      if(Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+
+      let newX = startX + (dx / rect.width) * 100;
+      let newY = startY + (dy / rect.height) * 100;
+      newX = Math.max(3, Math.min(97, newX));
+      newY = Math.max(3, Math.min(97, newY));
+
+      stickers[index].x = newX;
+      stickers[index].y = newY;
+      span.style.left = newX + '%';
+      span.style.top = newY + '%';
+    });
+
+    function endDrag(e){
+      if(e.pointerId !== pointerId) return;
+      span.classList.remove('dragging');
+      try{ span.releasePointerCapture(pointerId); }catch(err){}
+      pointerId = null;
+      if(!moved){
+        removeSticker(index);
+      }
+    }
+    span.addEventListener('pointerup', endDrag);
+    span.addEventListener('pointercancel', endDrag);
+  }
+
+  function renderStickers(containerId){
+    const layer = document.getElementById(containerId);
+    if(!layer) return;
+    layer.innerHTML = '';
+    stickers.forEach((s, i)=>{
+      const span = document.createElement('span');
+      span.className = 'placed-sticker';
+      span.textContent = s.emoji;
+      span.style.left = s.x + '%';
+      span.style.top = s.y + '%';
+      if(containerId === 'preview-sticker-layer'){
+        span.title = 'Drag to move · tap to remove';
+        makeStickerDraggable(span, i);
+      }
+      layer.appendChild(span);
+    });
+  }
+
+  function confirmCustomization(){
+    const reserved = document.getElementById('reserved-for');
+    reserved.textContent = 'Reserved for ' + guestName + ' · Party of ' + partyCount;
+    renderStickers('invite-sticker-layer');
+
+    goTo('screen-envelope');
+  }
+
+  function downloadInvitation(){
+    const card = document.querySelector('#screen-invite .invite-card');
+    const btn = document.querySelector('.download-btn');
+    if(!card) return;
+
+    if(typeof html2canvas === 'undefined'){
+      window.print();
+      return;
+    }
+    btn.textContent = 'Preparing download...';
+    html2canvas(card, { backgroundColor: '#fffdf9', scale: 2 }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = (guestName ? guestName.replace(/\s+/g,'_') + '-' : '') + 'wedding-invitation.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg> Download invitation';
+    }).catch(()=>{
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg> Download invitation';
+      window.print();
+    });
+  }
+
+  // ---------- Envelope logic ----------
+  function openEnvelope(){
+    const seal = document.getElementById('seal');
+    const flap = document.getElementById('envelope-flap');
+    const card = document.getElementById('card-inside');
+
+    if(seal.classList.contains('cracked')) return;
+
+    seal.classList.add('cracked');
+    setTimeout(()=>{ flap.classList.add('open'); }, 200);
+    setTimeout(()=>{ card.classList.add('rise'); }, 700);
+    setTimeout(()=>{ goTo('screen-invite'); }, 1900);
+  }
+</script>
+</body>
+</html>
